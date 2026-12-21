@@ -108,7 +108,7 @@ interface ConfettiParticle {
   alpha: number;
 }
 
-const CONFETTI_COLORS = ['#10b981', '#34d399', '#fbbf24', '#38bdf8', '#ffffff'];
+const CONFETTI_COLORS = ['#f4f4f5', '#d4d4d8', '#a1a1aa', '#71717a', '#ffffff', '#e4e4e7'];
 
 export function launchConfettiBurst(): void {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;

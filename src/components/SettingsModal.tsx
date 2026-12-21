@@ -83,7 +83,7 @@ export function SettingsModal({
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `abware-leaderboard-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `trainer-leaderboard-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       setStatusMsg('Backup JSON downloaded to your system.');
@@ -122,11 +122,11 @@ export function SettingsModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm dark:bg-black/80">
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-emerald-500/30 bg-white p-6 shadow-2xl dark:bg-[#090E0B] dark:shadow-[0_0_60px_rgba(16,185,129,0.18)]">
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-zinc-300 bg-white p-6 shadow-2xl dark:border-zinc-700 dark:bg-[#0B0C0E] dark:shadow-[0_0_60px_rgba(0,0,0,0.85)]">
         <div className="flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-zinc-800">
           <div>
             <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
-              ABware • PIN &amp; System Backup
+              Trainer Leaderboard • PIN &amp; System Backup
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Save or load backups in your system, reload local storage, or update Instructor PIN
@@ -152,8 +152,8 @@ export function SettingsModal({
             }}
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               activeTab === 'backup'
-                ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-black'
-                : 'border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
+                ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-black'
+                : 'border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300 dark:border-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
             }`}
           >
             <HardDrive className="h-3.5 w-3.5" />
@@ -168,8 +168,8 @@ export function SettingsModal({
             }}
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               activeTab === 'security'
-                ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-black'
-                : 'border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
+                ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-black'
+                : 'border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300 dark:border-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
             }`}
           >
             <KeyRound className="h-3.5 w-3.5" />
@@ -178,7 +178,7 @@ export function SettingsModal({
         </div>
 
         {statusMsg && (
-          <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-300">
+          <div className="mt-4 flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800/70 px-3.5 py-2.5 text-xs text-zinc-800 dark:text-zinc-200">
             <Check className="h-4 w-4 shrink-0" />
             <span>{statusMsg}</span>
           </div>
@@ -193,9 +193,9 @@ export function SettingsModal({
         {activeTab === 'backup' ? (
           <div className="mt-5 space-y-4">
             {/* System & Browser Auto-Save Status */}
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4">
+            <div className="rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 p-4">
               <div className="flex items-start gap-3">
-                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-200/80 dark:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200">
                   <MemoryCardIcon className="h-4 w-4" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -208,7 +208,7 @@ export function SettingsModal({
                       : 'Auto-saving automatically to browser local storage (localStorage & IndexedDB). Next time you open this app, your data loads automatically.'}
                   </p>
                   {systemFilePath && (
-                    <p className="mt-1.5 truncate rounded-md border border-emerald-500/20 bg-white/80 px-2.5 py-1 font-mono text-[11px] text-emerald-800 dark:bg-black/60 dark:text-emerald-300">
+                    <p className="mt-1.5 truncate rounded-md border border-zinc-200 dark:border-zinc-800 bg-white/80 px-2.5 py-1 font-mono text-[11px] text-zinc-900 dark:bg-black/60 dark:text-zinc-200">
                       {systemFilePath}
                     </p>
                   )}
@@ -221,9 +221,9 @@ export function SettingsModal({
               </div>
             </div>
 
-            <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4">
+            <div className="rounded-xl border border-zinc-300/80 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4">
               <h3 className="flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-white">
-                <Database className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <Database className="h-4 w-4 text-zinc-700 dark:text-zinc-300" />
                 <span>System Backup &amp; Restore</span>
               </h3>
               <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
@@ -233,12 +233,12 @@ export function SettingsModal({
                 <button
                   type="button"
                   onClick={handleDownloadBackup}
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-500 dark:bg-emerald-500 dark:text-black dark:hover:bg-emerald-400"
+                  className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-bold text-white transition hover:bg-zinc-800 dark:hover:bg-white dark:bg-zinc-100 dark:text-black dark:hover:bg-white"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Save Backup (.json)</span>
                 </button>
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800/70 px-4 py-2 text-xs font-semibold text-zinc-800 hover:bg-zinc-800 dark:hover:bg-white/20 dark:text-zinc-200">
                   <Upload className="h-3.5 w-3.5" />
                   <span>Load Backup (.json)</span>
                   <input
@@ -251,7 +251,7 @@ export function SettingsModal({
                 <button
                   type="button"
                   onClick={() => void handleReloadLocal()}
-                  className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 hover:border-emerald-500/40 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                  className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 hover:border-zinc-300 dark:border-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   <span>Load Local Storage</span>
@@ -301,10 +301,10 @@ export function SettingsModal({
                 value={newPin}
                 onChange={(e) => setNewPin(e.target.value)}
                 placeholder="Enter new PIN (min 4 characters)"
-                className="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3.5 py-2.5 font-mono text-sm text-zinc-900 placeholder-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-black/80 dark:text-white dark:placeholder-zinc-600"
+                className="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3.5 py-2.5 font-mono text-sm text-zinc-900 placeholder-zinc-400 focus:border-zinc-600 dark:focus:border-zinc-400 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-black/80 dark:text-white dark:placeholder-zinc-600"
               />
               <p className="mt-1.5 text-[11px] text-zinc-500">
-                Default PIN is <code className="font-semibold text-emerald-600 dark:text-emerald-400">1337</code>.
+                Default PIN is <code className="font-semibold text-zinc-700 dark:text-zinc-300">1337</code>.
               </p>
             </div>
 
@@ -319,7 +319,7 @@ export function SettingsModal({
               <button
                 type="submit"
                 disabled={saving || newPin.trim().length < 4}
-                className="rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white transition hover:bg-emerald-500 disabled:opacity-50 dark:bg-emerald-500 dark:text-black dark:hover:bg-emerald-400"
+                className="rounded-xl bg-zinc-900 px-5 py-2 text-xs font-bold text-white transition hover:bg-zinc-800 dark:hover:bg-white disabled:opacity-50 dark:bg-zinc-100 dark:text-black dark:hover:bg-white"
               >
                 {saving ? 'Updating...' : 'Update PIN'}
               </button>

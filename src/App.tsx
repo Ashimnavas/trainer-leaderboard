@@ -90,7 +90,7 @@ export function App() {
           <button
             type="button"
             onClick={() => void store.refresh()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 hover:border-emerald-500/50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 hover:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-400"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             <span>Retry</span>
@@ -101,9 +101,9 @@ export function App() {
       <main className="flex-1">
         {store.loading ? (
           <div className="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6">
-            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-emerald-500/30 border-t-emerald-500" />
+            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-zinc-300 border-t-zinc-900 dark:border-zinc-700 dark:border-t-zinc-100" />
             <p className="mt-3 font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-              Loading ABware...
+              Loading Trainer Leaderboard...
             </p>
           </div>
         ) : selectedBatch ? (
@@ -148,7 +148,7 @@ export function App() {
                 type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 title="Scroll to top"
-                className="fixed bottom-4 right-4 z-30 inline-flex items-center gap-1.5 rounded-2xl border border-emerald-500/35 bg-white/90 px-3.5 py-2.5 text-xs font-semibold text-emerald-700 shadow-xl backdrop-blur-xl transition hover:bg-emerald-50 dark:bg-[#09110C]/95 dark:text-emerald-300"
+                className="fixed bottom-4 right-4 z-30 inline-flex items-center gap-1.5 rounded-2xl border border-zinc-300 bg-white/90 px-3.5 py-2.5 text-xs font-semibold text-zinc-800 shadow-xl backdrop-blur-xl transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-[#0B0C0E]/95 dark:text-zinc-200 dark:hover:border-zinc-400"
               >
                 <ArrowUp className="h-3.5 w-3.5" />
                 <span>Top</span>
@@ -158,16 +158,11 @@ export function App() {
         )}
       </main>
 
-      <footer className="border-t border-zinc-200 bg-white/70 py-4 text-center font-mono text-[11px] text-zinc-500 dark:border-zinc-900 dark:bg-black/60">
-        ABware •{' '}
-        <a
-          href="https://www.linkedin.com/in/ashim-m-n"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-zinc-700 underline decoration-emerald-500/40 underline-offset-2 transition hover:text-emerald-600 dark:text-zinc-300 dark:hover:text-emerald-400"
-        >
-          Ashim M N
-        </a>
+      <footer className="border-t border-zinc-200 bg-white/70 py-4 text-center font-mono text-[11px] text-zinc-500 dark:border-zinc-900 dark:bg-black/70">
+        <span className="font-semibold text-zinc-700 dark:text-zinc-300">Trainer Leaderboard</span> •{' '}
+        <span className="font-semibold tracking-wider text-zinc-600 dark:text-zinc-400">
+          By ANware
+        </span>
       </footer>
 
       <PinModal

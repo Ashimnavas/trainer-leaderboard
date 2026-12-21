@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+﻿import { useState, type FormEvent } from 'react';
 import { KeyRound, ShieldAlert, X } from 'lucide-react';
 
 interface PinModalProps {
@@ -36,10 +36,10 @@ export function PinModal({ open, onClose, onVerify }: PinModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm dark:bg-black/80">
-      <div className="w-full max-w-md rounded-2xl border border-emerald-500/30 bg-white p-6 shadow-2xl dark:bg-[#0A0F0C] dark:shadow-[0_0_50px_rgba(16,185,129,0.15)]">
+      <div className="w-full max-w-md rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white p-6 shadow-2xl dark:bg-[#0B0C0E] dark:shadow-[0_0_50px_rgba(228,228,231,0.12)]">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-300">
               <KeyRound className="h-5 w-5" />
             </div>
             <div>
@@ -71,7 +71,7 @@ export function PinModal({ open, onClose, onVerify }: PinModalProps) {
               value={pin}
               onChange={(e) => setPin(e.target.value)}
               placeholder="Enter PIN (default: 1337)"
-              className="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-4 py-3 font-mono text-base tracking-widest text-zinc-900 placeholder-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500 dark:border-zinc-800 dark:bg-black/80 dark:text-white dark:placeholder-zinc-600"
+              className="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-4 py-3 font-mono text-base tracking-widest text-zinc-900 placeholder-zinc-400 focus:border-zinc-600 dark:focus:border-zinc-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-500 dark:border-zinc-800 dark:bg-black/80 dark:text-white dark:placeholder-zinc-600"
             />
           </div>
 
@@ -80,7 +80,7 @@ export function PinModal({ open, onClose, onVerify }: PinModalProps) {
               type="checkbox"
               checked={remember}
               onChange={(e) => setRemember(e.target.checked)}
-              className="h-4 w-4 rounded border-zinc-300 accent-emerald-600 dark:border-zinc-700 dark:bg-black dark:accent-emerald-500"
+              className="h-4 w-4 rounded border-zinc-300 accent-zinc-900 dark:border-zinc-700 dark:bg-black dark:accent-zinc-200"
             />
             <span>Keep unlocked on this laptop (no need to re-enter PIN daily)</span>
           </label>
@@ -93,7 +93,7 @@ export function PinModal({ open, onClose, onVerify }: PinModalProps) {
           )}
 
           <p className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-[11px] text-zinc-600 dark:border-zinc-800/80 dark:bg-zinc-900/60 dark:text-zinc-400">
-            Default PIN is <code className="font-semibold text-emerald-600 dark:text-emerald-400">1337</code>. Change it anytime in{' '}
+            Default PIN is <code className="font-semibold text-zinc-700 dark:text-zinc-300">1337</code>. Change it anytime in{' '}
             <span className="font-medium text-zinc-900 dark:text-zinc-200">PIN &amp; Backup</span>.
           </p>
 
@@ -108,7 +108,7 @@ export function PinModal({ open, onClose, onVerify }: PinModalProps) {
             <button
               type="submit"
               disabled={submitting || !pin.trim()}
-              className="rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white transition hover:bg-emerald-500 disabled:opacity-50 dark:bg-emerald-500 dark:text-black dark:hover:bg-emerald-400"
+              className="rounded-xl bg-zinc-900 px-5 py-2 text-xs font-bold text-white transition hover:bg-zinc-800 dark:hover:bg-white disabled:opacity-50 dark:bg-zinc-100 dark:text-black dark:hover:bg-white"
             >
               {submitting ? 'Verifying...' : 'Unlock'}
             </button>

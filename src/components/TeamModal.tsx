@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+﻿import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Check, Search, Shield, Users, X } from 'lucide-react';
 import type { Student, Team } from '../types/leaderboard';
 
@@ -108,10 +108,10 @@ export function TeamModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm dark:bg-black/80">
-      <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-emerald-500/30 bg-white p-6 shadow-2xl dark:bg-[#090E0B] dark:shadow-[0_0_50px_rgba(16,185,129,0.18)]">
+      <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white p-6 shadow-2xl dark:bg-[#0B0C0E] dark:shadow-[0_0_50px_rgba(0,0,0,0.85)]">
         <div className="flex items-start justify-between border-b border-zinc-200 pb-4 dark:border-zinc-800">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-300">
               <Shield className="h-5 w-5" />
             </div>
             <div>
@@ -143,14 +143,14 @@ export function TeamModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Red Specter"
-              className="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3.5 py-2.5 text-sm font-semibold text-zinc-900 placeholder-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-black/80 dark:text-white dark:placeholder-zinc-600"
+              className="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3.5 py-2.5 text-sm font-semibold text-zinc-900 placeholder-zinc-400 focus:border-zinc-600 dark:focus:border-zinc-400 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-black/80 dark:text-white dark:placeholder-zinc-600"
             />
           </div>
 
           <div>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <label className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
-                <Users className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Users className="h-3.5 w-3.5 text-zinc-700 dark:text-zinc-300" />
                 <span>Select Students ({selectedIds.length} selected)</span>
               </label>
 
@@ -159,7 +159,7 @@ export function TeamModal({
                   <button
                     type="button"
                     onClick={handleSelectUnassigned}
-                    className="font-mono text-[11px] font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
+                    className="font-mono text-[11px] font-semibold text-zinc-700 hover:underline dark:text-zinc-300"
                   >
                     Select Unassigned
                   </button>
@@ -190,7 +190,7 @@ export function TeamModal({
                     value={studentSearch}
                     onChange={(e) => setStudentSearch(e.target.value)}
                     placeholder="Filter students..."
-                    className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-2 pl-8 pr-3 text-xs text-zinc-900 placeholder-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-black/70 dark:text-white dark:placeholder-zinc-600"
+                    className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-2 pl-8 pr-3 text-xs text-zinc-900 placeholder-zinc-400 focus:border-zinc-600 dark:focus:border-zinc-400 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-black/70 dark:text-white dark:placeholder-zinc-600"
                   />
                 </div>
 
@@ -207,7 +207,7 @@ export function TeamModal({
                         key={student.id}
                         className={`flex cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 transition ${
                           checked
-                            ? 'bg-emerald-500/10 dark:bg-emerald-500/15'
+                            ? 'bg-zinc-100 dark:bg-zinc-800/70 dark:bg-zinc-200/80 dark:bg-zinc-800/80'
                             : 'hover:bg-white dark:hover:bg-zinc-900/60'
                         }`}
                       >
@@ -215,7 +215,7 @@ export function TeamModal({
                           <span
                             className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition ${
                               checked
-                                ? 'border-emerald-600 bg-emerald-600 text-white dark:border-emerald-500 dark:bg-emerald-500 dark:text-black'
+                                ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-200 dark:bg-zinc-100 dark:text-black'
                                 : 'border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900'
                             }`}
                           >
@@ -239,7 +239,7 @@ export function TeamModal({
                           </div>
                         </div>
 
-                        <span className="rounded-md border border-zinc-200 bg-white px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-emerald-400">
+                        <span className="rounded-md border border-zinc-200 bg-white px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
                           {student.points} pts
                         </span>
                       </label>
@@ -251,7 +251,7 @@ export function TeamModal({
           </div>
 
           {/* Calculated Team Score Preview */}
-          <div className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
+          <div className="flex items-center justify-between rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800/70 px-4 py-3">
             <div>
               <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
                 Auto-Calculated Team Score
@@ -260,7 +260,7 @@ export function TeamModal({
                 Sum of {selectedIds.length} selected {selectedIds.length === 1 ? 'member' : 'members'}
               </p>
             </div>
-            <span className="font-mono text-xl font-extrabold tabular-nums text-emerald-700 dark:text-emerald-400">
+            <span className="font-mono text-xl font-extrabold tabular-nums text-zinc-800 dark:text-zinc-300">
               {selectedTotalPoints} pts
             </span>
           </div>
@@ -282,7 +282,7 @@ export function TeamModal({
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white transition hover:bg-emerald-500 disabled:opacity-50 dark:bg-emerald-500 dark:text-black dark:hover:bg-emerald-400"
+              className="rounded-xl bg-zinc-900 px-5 py-2 text-xs font-bold text-white transition hover:bg-zinc-800 dark:hover:bg-white disabled:opacity-50 dark:bg-zinc-100 dark:text-black dark:hover:bg-white"
             >
               {saving ? 'Saving...' : editingTeam ? 'Save Team' : 'Create Team'}
             </button>

@@ -1,4 +1,4 @@
-name: Deploy ABware to GitHub Pages
+name: Deploy Trainer Leaderboard to GitHub Pages
 
 on:
   push:

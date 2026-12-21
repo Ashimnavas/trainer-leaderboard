@@ -24,8 +24,7 @@ const PIN_SESSION_KEY = 'abware_pin_session';
 const LEGACY_PIN_SESSION_KEYS = ['class_leaderboard_pin_session', 'offenso_instructor_pin_session'];
 const PIN_PERSIST_KEY = 'abware_pin_persist';
 const LEGACY_PIN_PERSIST_KEYS = ['class_leaderboard_pin_persist', 'offenso_instructor_pin_persist'];
-const THEME_KEY = 'abware_theme';
-const LEGACY_THEME_KEYS = ['class_leaderboard_theme', 'offenso_theme_mode'];
+const THEME_KEY = 'tl_anware_theme';
 
 function normalizeBrandSettings(db: LocalDatabase): LocalDatabase {
   return {
@@ -33,8 +32,8 @@ function normalizeBrandSettings(db: LocalDatabase): LocalDatabase {
     settings: {
       ...db.settings,
       id: db.settings?.id || 'default',
-      brandName: 'ABware',
-      brandSubtitle: 'Ashim M N',
+      brandName: 'Trainer Leaderboard',
+      brandSubtitle: 'By ANware',
       logoDataUrl: null,
       soundEnabled: db.settings?.soundEnabled ?? true,
     },
@@ -92,12 +91,11 @@ function getInitialPin(): string | null {
 
 function getInitialTheme(): ThemeMode {
   try {
-    const saved =
-      localStorage.getItem(THEME_KEY) ??
-      LEGACY_THEME_KEYS.map((k) => localStorage.getItem(k)).find(Boolean);
-    return saved === 'dark' ? 'dark' : 'light';
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+    return 'dark';
   } catch {
-    return 'light';
+    return 'dark';
   }
 }
 
@@ -107,8 +105,8 @@ export function useLeaderboardStore() {
   const [error, setError] = useState<string | null>(null);
   const [settings, setSettings] = useState<AppSettings>({
     id: 'default',
-    brandName: 'ABware',
-    brandSubtitle: 'Ashim M N',
+    brandName: 'Trainer Leaderboard',
+    brandSubtitle: 'By ANware',
     logoDataUrl: null,
     soundEnabled: true,
   });
@@ -571,8 +569,8 @@ export function useLeaderboardStore() {
       if (!db) return;
       db.settings = {
         ...db.settings,
-        brandName: 'ABware',
-        brandSubtitle: 'Ashim M N',
+        brandName: 'Trainer Leaderboard',
+        brandSubtitle: 'By ANware',
         logoDataUrl: null,
         theme,
       };
@@ -674,8 +672,8 @@ export function useLeaderboardStore() {
       const restored: LocalDatabase = normalizeBrandSettings({
         settings: existing?.settings ?? {
           id: 'default',
-          brandName: 'ABware',
-          brandSubtitle: 'Ashim M N',
+          brandName: 'Trainer Leaderboard',
+          brandSubtitle: 'By ANware',
           logoDataUrl: null,
           soundEnabled: true,
         },

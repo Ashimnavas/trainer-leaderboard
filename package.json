@@ -1,8 +1,9 @@
 {
-  "name": "abware-leaderboard",
+  "name": "trainer-leaderboard",
+  "description": "Trainer Leaderboard by ANware — interactive classroom & HDMI TV leaderboard with live scoring, countdown timer, and no-repeat picker wheel.",
   "private": true,
   "version": "1.0.0",
-  "author": "Ashim M N",
+  "author": "ANware",
   "license": "MIT",
   "type": "module",
   "scripts": {

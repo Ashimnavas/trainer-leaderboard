@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+﻿import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowDown,
   ArrowUp,
@@ -211,11 +211,11 @@ export function StudentLeaderboard({
   };
 
   return (
-    <section className="flex flex-col overflow-hidden rounded-2xl border border-emerald-600/15 bg-white shadow-[0_6px_30px_rgba(16,185,129,0.06)] dark:border-emerald-500/25 dark:bg-[#080D0A] dark:shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+    <section className="flex flex-col overflow-hidden rounded-2xl border border-zinc-300/70 bg-white shadow-[0_6px_30px_rgba(0,0,0,0.06)] dark:border-zinc-300/80 dark:border-zinc-800 dark:bg-[#0B0C0E] dark:shadow-[0_0_30px_rgba(0,0,0,0.5)]">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 px-5 py-4 dark:border-zinc-800/90">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-600 dark:border-emerald-500/35 dark:text-emerald-400">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-300/80 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-800/70 text-zinc-700 dark:border-zinc-300 dark:border-zinc-700 dark:text-zinc-300">
             <Users className="h-4 w-4" />
           </div>
           <div>
@@ -232,7 +232,7 @@ export function StudentLeaderboard({
           <button
             type="button"
             onClick={onOpenBulkPaste}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500 active:scale-95 dark:border dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500 dark:hover:text-black"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-zinc-800 dark:hover:bg-white active:scale-95 dark:border dark:border-zinc-300 dark:border-zinc-600 dark:bg-zinc-200/80 dark:bg-zinc-800/80 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:bg-white dark:hover:text-black"
           >
             <ClipboardPaste className="h-3.5 w-3.5" />
             <span>Paste Student List</span>
@@ -242,7 +242,7 @@ export function StudentLeaderboard({
 
       {/* Top 3 Podium */}
       {topThree.length > 0 && (
-        <div className="grid grid-cols-1 gap-3 border-b border-zinc-100 bg-emerald-50/40 p-4 sm:grid-cols-3 dark:border-zinc-800/70 dark:bg-black/35">
+        <div className="grid grid-cols-1 gap-3 border-b border-zinc-100 bg-zinc-100/70 p-4 sm:grid-cols-3 dark:border-zinc-800/70 dark:bg-black/35">
           {topThree.map((item, idx) => {
             const tName = item.teamId ? teamNameMap.get(item.teamId) : null;
             return (
@@ -250,7 +250,7 @@ export function StudentLeaderboard({
                 key={item.id}
                 className={`relative overflow-hidden rounded-xl border p-3.5 transition-all hover:-translate-y-0.5 ${
                   idx === 0
-                    ? 'border-emerald-500/45 bg-white shadow-[0_6px_24px_rgba(16,185,129,0.12)] dark:bg-gradient-to-br dark:from-emerald-500/15 dark:via-black dark:to-black'
+                    ? 'border-zinc-400 dark:border-zinc-600 bg-white shadow-[0_6px_24px_rgba(228,228,231,0.1)] dark:bg-gradient-to-br dark:from-zinc-700/35 dark:via-black dark:to-black'
                     : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/80'
                 }`}
               >
@@ -258,7 +258,7 @@ export function StudentLeaderboard({
                   <span
                     className={`font-mono text-[10px] font-bold uppercase tracking-widest ${
                       idx === 0
-                        ? 'text-emerald-600 dark:text-emerald-400'
+                        ? 'text-zinc-700 dark:text-zinc-300'
                         : 'text-zinc-500'
                     }`}
                   >
@@ -266,7 +266,7 @@ export function StudentLeaderboard({
                   </span>
                   <span className="font-mono text-lg font-extrabold tabular-nums text-zinc-900 dark:text-white">
                     {item.points}
-                    <span className="ml-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span className="ml-1 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300">
                       PTS
                     </span>
                   </span>
@@ -276,7 +276,7 @@ export function StudentLeaderboard({
                 </p>
                 <div className="mt-0.5 flex items-center justify-between gap-2">
                   {tName ? (
-                    <p className="inline-flex items-center gap-1 truncate font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-400">
+                    <p className="inline-flex items-center gap-1 truncate font-mono text-[10px] font-medium text-zinc-800 dark:text-zinc-300">
                       <Shield className="h-2.5 w-2.5 shrink-0" />
                       {tName}
                     </p>
@@ -284,7 +284,7 @@ export function StudentLeaderboard({
                     <span />
                   )}
                   <span className="inline-flex items-center gap-1 font-mono text-[10px] text-zinc-500">
-                    <CalendarCheck className="h-2.5 w-2.5 text-emerald-500" />
+                    <CalendarCheck className="h-2.5 w-2.5 text-zinc-600" />
                     {item.attendanceDays}d
                   </span>
                 </div>
@@ -298,7 +298,7 @@ export function StudentLeaderboard({
       {isInstructor && (
         <div className="flex flex-wrap items-center gap-1.5 border-b border-zinc-100 bg-zinc-50/70 px-4 py-2.5 dark:border-zinc-800/70 dark:bg-black/45">
           <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-            <Tag className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+            <Tag className="h-3 w-3 text-zinc-700 dark:text-zinc-300" />
             <span>Reason:</span>
           </span>
           {REASON_PRESETS.map((reason) => (
@@ -308,8 +308,8 @@ export function StudentLeaderboard({
               onClick={() => setActiveReason(reason)}
               className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition ${
                 activeReason === reason
-                  ? 'bg-emerald-600 text-white shadow-sm dark:bg-emerald-500 dark:text-black'
-                  : 'border border-zinc-200 bg-white text-zinc-600 hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
+                  ? 'bg-zinc-900 text-white shadow-sm dark:bg-zinc-100 dark:text-black'
+                  : 'border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 dark:border-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
               }`}
             >
               {reason}
@@ -327,7 +327,7 @@ export function StudentLeaderboard({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search students or team..."
-            className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-2 pl-8 pr-3 text-xs text-zinc-900 placeholder-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-black/70 dark:text-white dark:placeholder-zinc-500"
+            className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-2 pl-8 pr-3 text-xs text-zinc-900 placeholder-zinc-400 focus:border-zinc-600 dark:focus:border-zinc-400 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-black/70 dark:text-white dark:placeholder-zinc-500"
           />
         </div>
 
@@ -336,7 +336,7 @@ export function StudentLeaderboard({
             value={teamFilter}
             onChange={(e) => setTeamFilter(e.target.value)}
             aria-label="Filter by team"
-            className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-700 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-black/70 dark:text-zinc-200"
+            className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-700 focus:border-zinc-600 dark:focus:border-zinc-400 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-black/70 dark:text-zinc-200"
           >
             <option value="all">All Teams</option>
             {teams.map((t) => (
@@ -355,12 +355,12 @@ export function StudentLeaderboard({
               value={quickName}
               onChange={(e) => setQuickName(e.target.value)}
               placeholder="Add 1 student..."
-              className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs text-zinc-900 placeholder-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-none sm:w-40 dark:border-zinc-800 dark:bg-black/70 dark:text-white dark:placeholder-zinc-500"
+              className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs text-zinc-900 placeholder-zinc-400 focus:border-zinc-600 dark:focus:border-zinc-400 focus:bg-white focus:outline-none sm:w-40 dark:border-zinc-800 dark:bg-black/70 dark:text-white dark:placeholder-zinc-500"
             />
             <button
               type="submit"
               disabled={adding || !quickName.trim()}
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-600 hover:text-white disabled:opacity-40 dark:text-emerald-300 dark:hover:bg-emerald-500 dark:hover:text-black"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800/70 px-3 py-2 text-xs font-semibold text-zinc-800 transition hover:bg-zinc-900 hover:text-white disabled:opacity-40 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:bg-white dark:hover:text-black"
             >
               <UserPlus className="h-3.5 w-3.5" />
               <span>Add</span>
@@ -382,7 +382,7 @@ export function StudentLeaderboard({
               <button
                 type="button"
                 onClick={onOpenBulkPaste}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-black"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-zinc-800 dark:hover:bg-white dark:bg-zinc-100 dark:text-black"
               >
                 <ClipboardPaste className="h-3.5 w-3.5" />
                 <span>Paste Student List</span>
@@ -409,8 +409,8 @@ export function StudentLeaderboard({
                 return (
                   <tr
                     key={student.id}
-                    className={`group transition-colors hover:bg-emerald-500/[0.05] ${
-                      student.rank === 1 ? 'bg-emerald-500/[0.04]' : ''
+                    className={`group transition-colors hover:bg-zinc-500/[0.06] ${
+                      student.rank === 1 ? 'bg-zinc-500/[0.05]' : ''
                     }`}
                   >
                     <td className="px-4 py-3">
@@ -421,7 +421,7 @@ export function StudentLeaderboard({
                             key={moveObj.key}
                             className={`inline-flex items-center rounded px-1 py-0.5 font-mono text-[10px] font-bold ${
                               moveObj.diff > 0
-                                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                                ? 'bg-zinc-200/80 dark:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200'
                                 : 'bg-red-500/15 text-red-600 dark:text-red-300'
                             }`}
                           >
@@ -441,7 +441,7 @@ export function StudentLeaderboard({
                           {student.name}
                         </span>
                         {teamName && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-zinc-300/80 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-800/70 px-2 py-0.5 font-mono text-[10px] font-semibold text-zinc-800 dark:text-zinc-200">
                             <Shield className="h-2.5 w-2.5" />
                             {teamName}
                           </span>
@@ -451,7 +451,7 @@ export function StudentLeaderboard({
                             key={deltaObj.key}
                             className={`animate-delta inline-flex rounded px-1.5 py-0.5 font-mono text-[11px] font-bold ${
                               deltaObj.val > 0
-                                ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                                ? 'bg-zinc-200 dark:bg-zinc-700/80 text-zinc-800 dark:text-zinc-200'
                                 : 'bg-red-500/20 text-red-700 dark:text-red-300'
                             }`}
                           >
@@ -462,7 +462,7 @@ export function StudentLeaderboard({
                       <div className="mt-1.5 flex items-center gap-2.5">
                         <div className="h-1 flex-1 max-w-[200px] overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-900">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400 transition-all duration-300"
+                            className="h-full rounded-full bg-gradient-to-r from-zinc-700 to-zinc-400 dark:from-zinc-500 dark:to-zinc-100 transition-all duration-300"
                             style={{ width: `${student.points > 0 ? Math.max(6, progressPct) : 0}%` }}
                           />
                         </div>
@@ -470,7 +470,7 @@ export function StudentLeaderboard({
                           title="Attendance / Challenge check-ins"
                           className="inline-flex items-center gap-1 font-mono text-[10px] text-zinc-500 dark:text-zinc-400"
                         >
-                          <CalendarCheck className="h-2.5 w-2.5 text-emerald-600 dark:text-emerald-400" />
+                          <CalendarCheck className="h-2.5 w-2.5 text-zinc-700 dark:text-zinc-300" />
                           {student.attendanceDays}d
                         </span>
                       </div>
@@ -478,7 +478,7 @@ export function StudentLeaderboard({
                     <td className="px-4 py-3 text-right">
                       <span className="inline-flex items-baseline gap-1 font-mono text-lg font-extrabold tabular-nums text-zinc-900 dark:text-white">
                         {student.points}
-                        <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                        <span className="text-[10px] font-semibold text-zinc-700 dark:text-zinc-300">
                           pts
                         </span>
                       </span>
@@ -500,7 +500,7 @@ export function StudentLeaderboard({
                             type="button"
                             onClick={() => void handleScoreClick(student, 1)}
                             title={`Add 1 point (${activeReason})`}
-                            className="inline-flex h-8 w-10 items-center justify-center gap-0.5 rounded-lg bg-emerald-600 font-mono text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-500 active:scale-95 dark:bg-emerald-500 dark:text-black dark:hover:bg-emerald-400"
+                            className="inline-flex h-8 w-10 items-center justify-center gap-0.5 rounded-lg bg-zinc-900 font-mono text-xs font-extrabold text-white shadow-sm transition hover:bg-zinc-800 dark:hover:bg-white active:scale-95 dark:bg-zinc-100 dark:text-black dark:hover:bg-white"
                           >
                             <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
                             <span>1</span>
@@ -509,7 +509,7 @@ export function StudentLeaderboard({
                             type="button"
                             onClick={() => void handleScoreClick(student, 2)}
                             title={`Add 2 points (${activeReason})`}
-                            className="hidden h-8 w-9 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-700 transition hover:bg-emerald-600 hover:text-white active:scale-95 sm:inline-flex dark:text-emerald-300 dark:hover:bg-emerald-500 dark:hover:text-black"
+                            className="hidden h-8 w-9 items-center justify-center rounded-lg border border-zinc-300 dark:border-zinc-600 bg-zinc-100 dark:bg-zinc-800/70 font-mono text-xs font-bold text-zinc-800 transition hover:bg-zinc-900 hover:text-white active:scale-95 sm:inline-flex dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:bg-white dark:hover:text-black"
                           >
                             +2
                           </button>

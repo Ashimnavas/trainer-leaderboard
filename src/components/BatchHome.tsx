@@ -64,27 +64,17 @@ export function BatchHome({
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-2xl border border-emerald-600/20 bg-white p-6 shadow-[0_10px_40px_rgba(16,185,129,0.08)] sm:p-8 dark:border-emerald-500/25 dark:bg-gradient-to-br dark:from-[#0B140F] dark:via-[#070B08] dark:to-black">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
+      <section className="relative overflow-hidden rounded-2xl border border-zinc-300/80 bg-white p-6 shadow-[0_10px_40px_rgba(0,0,0,0.06)] sm:p-8 dark:border-zinc-700/70 dark:bg-gradient-to-br dark:from-[#121417] dark:via-[#08090B] dark:to-black">
+        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-zinc-300/15 blur-3xl dark:bg-zinc-200/10" />
         <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500 dark:bg-emerald-400" />
-              <span>
-                ABware •{' '}
-                <a
-                  href="https://www.linkedin.com/in/ashim-m-n"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-emerald-500/50 underline-offset-2 transition hover:text-emerald-600 dark:hover:text-emerald-200"
-                >
-                  Ashim M N
-                </a>
-              </span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-zinc-100 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-300">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-zinc-800 dark:bg-zinc-200" />
+              <span>Trainer Leaderboard • By ANware</span>
             </div>
             <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl dark:text-white">
               Select Your{' '}
-              <span className="text-emerald-600 dark:text-emerald-400">Batch Folder</span>
+              <span className="metallic-text">Batch Folder</span>
             </h1>
             <p className="mt-2 text-sm text-zinc-600 sm:text-base dark:text-zinc-400">
               Open a batch folder to view student rankings, team standings, live timer, and picker wheel.
@@ -93,7 +83,7 @@ export function BatchHome({
 
           {/* Summary KPI Grid */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-xl border border-zinc-200 bg-zinc-50/90 px-4 py-3 dark:border-zinc-800/90 dark:bg-black/60">
+            <div className="rounded-xl border border-zinc-200 bg-zinc-50/90 px-4 py-3 dark:border-zinc-800/90 dark:bg-black/70">
               <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                 Batches
               </p>
@@ -101,21 +91,21 @@ export function BatchHome({
                 {stats.batchesCount}
               </p>
             </div>
-            <div className="rounded-xl border border-zinc-200 bg-zinc-50/90 px-4 py-3 dark:border-zinc-800/90 dark:bg-black/60">
+            <div className="rounded-xl border border-zinc-200 bg-zinc-50/90 px-4 py-3 dark:border-zinc-800/90 dark:bg-black/70">
               <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                 Students
               </p>
-              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
+              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-100">
                 {stats.studentsCount}
               </p>
             </div>
-            <div className="rounded-xl border border-zinc-200 bg-zinc-50/90 px-4 py-3 dark:border-zinc-800/90 dark:bg-black/60">
+            <div className="rounded-xl border border-zinc-200 bg-zinc-50/90 px-4 py-3 dark:border-zinc-800/90 dark:bg-black/70">
               <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Teams</p>
-              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-emerald-700 dark:text-emerald-300">
+              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-zinc-700 dark:text-zinc-300">
                 {stats.teamsCount}
               </p>
             </div>
-            <div className="rounded-xl border border-zinc-200 bg-zinc-50/90 px-4 py-3 dark:border-zinc-800/90 dark:bg-black/60">
+            <div className="rounded-xl border border-zinc-200 bg-zinc-50/90 px-4 py-3 dark:border-zinc-800/90 dark:bg-black/70">
               <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                 Total Pts
               </p>
@@ -136,7 +126,7 @@ export function BatchHome({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by Batch Code, Batch Name, or Start Time..."
-            className="w-full rounded-xl border border-zinc-200 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 placeholder-zinc-400 shadow-sm focus:border-emerald-500 focus:outline-none dark:border-zinc-800 dark:bg-[#0A0F0C] dark:text-white dark:placeholder-zinc-500"
+            className="w-full rounded-xl border border-zinc-200 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 placeholder-zinc-400 shadow-sm focus:border-zinc-500 focus:outline-none dark:border-zinc-800 dark:bg-[#0B0C0E] dark:text-white dark:placeholder-zinc-500 dark:focus:border-zinc-400"
           />
         </div>
 
@@ -144,7 +134,7 @@ export function BatchHome({
           <button
             type="button"
             onClick={onCreateBatch}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-[0_4px_16px_rgba(16,185,129,0.25)] transition hover:bg-emerald-500 active:scale-95 dark:bg-emerald-500 dark:text-black dark:hover:bg-emerald-400"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-zinc-800 active:scale-95 dark:bg-gradient-to-b dark:from-white dark:to-zinc-300 dark:text-black dark:hover:from-white dark:hover:to-zinc-200"
           >
             <FolderPlus className="h-4 w-4" />
             <span>Add Batch Folder</span>
@@ -154,7 +144,7 @@ export function BatchHome({
 
       {/* Batch Folder Cards Grid */}
       {filteredBatches.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-zinc-300 bg-white/80 p-12 text-center dark:border-zinc-800 dark:bg-[#080C09]">
+        <div className="mt-8 rounded-2xl border border-dashed border-zinc-300 bg-white/80 p-12 text-center dark:border-zinc-800 dark:bg-[#0A0B0D]">
           <Folder className="mx-auto h-12 w-12 text-zinc-400 dark:text-zinc-700" />
           <h3 className="mt-3 text-base font-bold text-zinc-800 dark:text-zinc-200">
             {batches.length === 0 ? 'No Batch Folders Yet' : 'No Matching Batches'}
@@ -189,7 +179,7 @@ export function BatchHome({
             return (
               <div key={batch.id} className="group relative flex flex-col pt-3">
                 {/* Folder Top Tab */}
-                <div className="ml-3 flex w-fit items-center gap-1.5 rounded-t-xl border border-b-0 border-emerald-600/25 bg-emerald-50 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700 transition-colors group-hover:border-emerald-500/60 group-hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-[#0D1611] dark:text-emerald-400 dark:group-hover:bg-emerald-500/15">
+                <div className="ml-3 flex w-fit items-center gap-1.5 rounded-t-xl border border-b-0 border-zinc-300 bg-zinc-100 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-700 transition-colors group-hover:border-zinc-500 group-hover:bg-zinc-200 dark:border-zinc-700 dark:bg-[#141518] dark:text-zinc-300 dark:group-hover:border-zinc-400 dark:group-hover:bg-zinc-800">
                   <MapPin className="h-3 w-3" />
                   <span className="max-w-[200px] truncate">{batch.sectorName}</span>
                 </div>
@@ -205,12 +195,12 @@ export function BatchHome({
                       onSelectBatch(batch.id);
                     }
                   }}
-                  className="relative flex flex-1 cursor-pointer flex-col justify-between rounded-2xl rounded-tl-none border border-emerald-600/20 bg-white p-5 shadow-[0_4px_24px_rgba(16,185,129,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-[0_14px_34px_rgba(16,185,129,0.14)] focus:outline-none focus:ring-2 focus:ring-emerald-500/60 dark:border-emerald-500/25 dark:bg-gradient-to-b dark:from-[#0C130F] dark:to-[#070A08]"
+                  className="relative flex flex-1 cursor-pointer flex-col justify-between rounded-2xl rounded-tl-none border border-zinc-300/80 bg-white p-5 shadow-[0_4px_24px_rgba(0,0,0,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-500 hover:shadow-[0_14px_34px_rgba(0,0,0,0.12)] focus:outline-none focus:ring-2 focus:ring-zinc-400/60 dark:border-zinc-800 dark:bg-gradient-to-b dark:from-[#121316] dark:to-[#070809] dark:hover:border-zinc-500"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-600 transition group-hover:bg-emerald-600 group-hover:text-white dark:border-emerald-500/30 dark:text-emerald-400 dark:group-hover:bg-emerald-500 dark:group-hover:text-black">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-300 bg-zinc-100 text-zinc-800 transition group-hover:bg-zinc-900 group-hover:text-white dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:group-hover:bg-zinc-100 dark:group-hover:text-black">
                           <Folder className="h-5 w-5" />
                         </div>
                         <div>
@@ -232,7 +222,7 @@ export function BatchHome({
                             type="button"
                             onClick={() => onEditBatch(batch)}
                             title="Edit batch"
-                            className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-emerald-600 dark:hover:bg-zinc-800 dark:hover:text-emerald-300"
+                            className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white"
                           >
                             <Edit3 className="h-4 w-4" />
                           </button>
@@ -263,7 +253,7 @@ export function BatchHome({
 
                     {/* Start Time */}
                     <div className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-black/60 dark:text-zinc-300">
-                      <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <Clock className="h-3.5 w-3.5 text-zinc-600 dark:text-zinc-400" />
                       <span className="font-mono">{batch.timeSlot}</span>
                     </div>
 
@@ -286,7 +276,7 @@ export function BatchHome({
                       </div>
                       <div className="flex items-center justify-between text-xs">
                         <span className="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
-                          <Trophy className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                          <Trophy className="h-3.5 w-3.5 text-zinc-600 dark:text-zinc-300" />
                           Top Team
                         </span>
                         <span className="font-semibold text-zinc-900 dark:text-zinc-100">
@@ -300,15 +290,15 @@ export function BatchHome({
                   <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3 text-xs dark:border-zinc-800/80">
                     <div className="flex items-center gap-4 text-zinc-500 dark:text-zinc-400">
                       <span className="inline-flex items-center gap-1.5 font-mono">
-                        <Users className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <Users className="h-3.5 w-3.5 text-zinc-600 dark:text-zinc-400" />
                         {batchStudents.length} Students
                       </span>
                       <span className="inline-flex items-center gap-1.5 font-mono">
-                        <Shield className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <Shield className="h-3.5 w-3.5 text-zinc-600 dark:text-zinc-400" />
                         {batchTeams.length} Teams
                       </span>
                     </div>
-                    <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 transition-transform group-hover:translate-x-0.5 dark:text-emerald-400">
+                    <span className="inline-flex items-center gap-1 font-semibold text-zinc-800 transition-transform group-hover:translate-x-0.5 dark:text-zinc-200">
                       Open <ChevronRight className="h-4 w-4" />
                     </span>
                   </div>

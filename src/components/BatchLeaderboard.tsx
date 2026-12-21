@@ -2,13 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   ArrowLeft,
-  ArrowUp,
   ChevronDown,
   ChevronUp,
   Clock,
   Columns2,
   Dices,
-  Folder,
   MapPin,
   RotateCcw,
   Shield,
@@ -89,7 +87,6 @@ export function BatchLeaderboard({
   const [viewTab, setViewTab] = useState<ViewTab>('students');
   const [feedExpanded, setFeedExpanded] = useState(false);
   const [nowTick, setNowTick] = useState(() => Date.now());
-  const [showScrollTop, setShowScrollTop] = useState(false);
   const [pasteStudentsOpen, setPasteStudentsOpen] = useState(false);
   const [teamModalOpen, setTeamModalOpen] = useState(false);
   const [editingTeam, setEditingTeam] = useState<Team | null>(null);
@@ -111,11 +108,8 @@ export function BatchLeaderboard({
 
   useEffect(() => {
     const id = window.setInterval(() => setNowTick(Date.now()), 5000);
-    const onScroll = () => setShowScrollTop(window.scrollY > 220);
-    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.clearInterval(id);
-      window.removeEventListener('scroll', onScroll);
     };
   }, []);
 
@@ -152,112 +146,121 @@ export function BatchLeaderboard({
     );
   };
 
+  const navTabs: {
+    id: ViewTab;
+    label: string;
+    icon: typeof Users;
+    badge?: string;
+    desktopOnly?: boolean;
+  }[] = [
+    { id: 'students', label: 'Students', icon: Users, badge: String(students.length) },
+    { id: 'teams', label: 'Teams', icon: Shield, badge: String(teams.length) },
+    { id: 'split', label: 'Split View', icon: Columns2, desktopOnly: true },
+    {
+      id: 'timer',
+      label: 'Timer',
+      icon: Timer,
+      badge: timerRunning && viewTab !== 'timer' ? formatMiniTime(remainingSec) : undefined,
+    },
+    { id: 'picker', label: 'Picker', icon: Dices },
+  ];
+
   return (
-    <div className="animate-page-enter mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6">
-      {/* Top Batch Header */}
-      <div className="rounded-2xl border border-emerald-600/20 bg-white p-5 shadow-[0_6px_30px_rgba(16,185,129,0.06)] sm:p-6 dark:border-emerald-500/25 dark:bg-gradient-to-r dark:from-[#0B140F] dark:via-[#070B08] dark:to-black">
-        <div className="flex flex-col justify-between gap-4 xl:flex-row xl:items-center">
-          <div>
+    <div className="animate-page-enter min-h-screen">
+      {/* Fixed Architectural Command Bar (Flush full-width, stays pinned on scroll) */}
+      <div
+        className="sticky z-30 border-b border-zinc-300/80 bg-white/95 shadow-[0_6px_24px_rgba(0,0,0,0.06)] backdrop-blur-2xl dark:border-zinc-800/90 dark:bg-[#070709]/95 dark:shadow-[0_8px_30px_rgba(0,0,0,0.75)]"
+        style={{ top: 'var(--navbar-h, 68px)' }}
+      >
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-4 sm:px-6 lg:flex-row lg:items-stretch lg:gap-6">
+          {/* Left: Minimal Batch Identity Breadcrumb */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 py-2.5 lg:py-3">
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-emerald-600 hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300"
+              title="Back to Batch Folders"
+              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300/80 bg-zinc-100 px-2.5 py-1 font-mono text-[11px] font-semibold text-zinc-700 transition hover:border-zinc-500 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Back to Batch Folders</span>
+              <span>Batches</span>
             </button>
 
-            <div className="mt-2 flex flex-wrap items-center gap-2.5">
-              <h1 className="font-mono text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl dark:text-white">
-                {batch.batchCode}
-              </h1>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                <MapPin className="h-3.5 w-3.5" />
-                {batch.sectorName}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1 font-mono text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-black/70 dark:text-zinc-300">
-                <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                {batch.timeSlot}
-              </span>
-            </div>
+            <span className="h-4 w-px bg-zinc-300 dark:bg-zinc-800" aria-hidden="true" />
+
+            <h1 className="metallic-text font-mono text-lg font-extrabold tracking-tight sm:text-xl">
+              {batch.batchCode}
+            </h1>
+
+            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-zinc-600 dark:text-zinc-400">
+              <MapPin className="h-3 w-3 text-zinc-500" />
+              <span>{batch.sectorName}</span>
+            </span>
+
+            <span className="hidden items-center gap-1 font-mono text-[11px] font-medium text-zinc-500 sm:inline-flex">
+              <span>•</span>
+              <Clock className="h-3 w-3" />
+              <span>{batch.timeSlot}</span>
+            </span>
           </div>
 
-          {/* Header View Tabs: Students, Teams, Split View, Timer, Picker */}
-          <div className="inline-flex w-fit flex-wrap rounded-xl border border-zinc-200 bg-zinc-100 p-1 dark:border-zinc-800 dark:bg-black/70">
-            <button
-              type="button"
-              onClick={() => setViewTab('students')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                viewTab === 'students'
-                  ? 'bg-emerald-600 text-white shadow-sm dark:bg-emerald-500 dark:text-black'
-                  : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-              }`}
-            >
-              <Users className="h-3.5 w-3.5" />
-              <span>Students ({students.length})</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewTab('teams')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                viewTab === 'teams'
-                  ? 'bg-emerald-600 text-white shadow-sm dark:bg-emerald-500 dark:text-black'
-                  : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-              }`}
-            >
-              <Shield className="h-3.5 w-3.5" />
-              <span>Teams ({teams.length})</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewTab('split')}
-              className={`hidden items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition lg:inline-flex ${
-                viewTab === 'split'
-                  ? 'bg-emerald-600 text-white shadow-sm dark:bg-emerald-500 dark:text-black'
-                  : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-              }`}
-            >
-              <Columns2 className="h-3.5 w-3.5" />
-              <span>Split View</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewTab('timer')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                viewTab === 'timer'
-                  ? 'bg-emerald-600 text-white shadow-sm dark:bg-emerald-500 dark:text-black'
-                  : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-              }`}
-            >
-              <Timer className="h-3.5 w-3.5" />
-              <span>Timer</span>
-              {timerRunning && viewTab !== 'timer' && (
-                <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums text-emerald-700 dark:text-emerald-300">
-                  {formatMiniTime(remainingSec)}
-                </span>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewTab('picker')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                viewTab === 'picker'
-                  ? 'bg-emerald-600 text-white shadow-sm dark:bg-emerald-500 dark:text-black'
-                  : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-              }`}
-            >
-              <Dices className="h-3.5 w-3.5" />
-              <span>Picker</span>
-            </button>
-          </div>
+          {/* Right: Underline Tab Rail (Single navigation bar) */}
+          <nav
+            aria-label="Leaderboard sections"
+            className="flex items-stretch gap-1 overflow-x-auto sm:gap-2"
+          >
+            {navTabs.map((tab) => {
+              const Icon = tab.icon;
+              const active = viewTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setViewTab(tab.id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`${
+                    tab.desktopOnly ? 'hidden lg:inline-flex' : 'inline-flex'
+                  } relative shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-xs font-semibold tracking-wide transition-colors lg:py-3.5 ${
+                    active
+                      ? 'border-zinc-900 text-zinc-950 dark:border-zinc-100 dark:text-white'
+                      : 'border-transparent text-zinc-500 hover:border-zinc-400/50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-100'
+                  }`}
+                >
+                  <Icon
+                    className={`h-3.5 w-3.5 ${
+                      active
+                        ? 'text-zinc-900 dark:text-zinc-100'
+                        : 'text-zinc-400 dark:text-zinc-500'
+                    }`}
+                  />
+                  <span>{tab.label}</span>
+                  {tab.badge && (
+                    <span
+                      className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums ${
+                        active
+                          ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-black'
+                          : 'bg-zinc-200/80 text-zinc-600 dark:bg-zinc-800/90 dark:text-zinc-400'
+                      }`}
+                    >
+                      {tab.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
         </div>
+      </div>
 
+      {/* Scrollable Page Content */}
+      <div className="mx-auto max-w-7xl px-4 pb-12 pt-5 sm:px-6">
         {/* Live Activity Feed & Undo Bar */}
         {batchEvents.length > 0 && (
-          <div className="mt-4 border-t border-zinc-100 pt-3 text-xs dark:border-zinc-800/80">
+          <div className="mb-5 rounded-xl border border-zinc-300/70 bg-white/80 px-4 py-2.5 text-xs shadow-sm backdrop-blur-sm dark:border-zinc-800/90 dark:bg-[#0B0C0E]/90">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2 text-zinc-500 dark:text-zinc-400">
-                <Activity className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Activity className="h-3.5 w-3.5 text-zinc-700 dark:text-zinc-300" />
                 <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
                   Live Activity:
                 </span>
@@ -269,7 +272,7 @@ export function BatchLeaderboard({
                     <span
                       className={`font-mono font-bold ${
                         ev.delta > 0
-                          ? 'text-emerald-600 dark:text-emerald-400'
+                          ? 'text-zinc-700 dark:text-zinc-300'
                           : 'text-red-600 dark:text-red-400'
                       }`}
                     >
@@ -290,7 +293,7 @@ export function BatchLeaderboard({
                   <button
                     type="button"
                     onClick={() => setFeedExpanded((p) => !p)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-semibold text-zinc-600 hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-semibold text-zinc-600 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
                   >
                     <span>Live Feed ({batchEvents.length})</span>
                     {feedExpanded ? (
@@ -328,7 +331,7 @@ export function BatchLeaderboard({
                       <span
                         className={`rounded px-1.5 py-0.5 font-mono font-bold ${
                           ev.delta > 0
-                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                            ? 'bg-zinc-200/80 dark:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200'
                             : 'bg-red-500/15 text-red-600 dark:text-red-300'
                         }`}
                       >
@@ -352,10 +355,9 @@ export function BatchLeaderboard({
             )}
           </div>
         )}
-      </div>
 
       {/* Main Content Area by Header Tab */}
-      <div className="mt-6">
+      <div>
         {viewTab === 'timer' ? (
           <ChallengeTimerView
             durationSec={durationSec}
@@ -444,64 +446,6 @@ export function BatchLeaderboard({
         )}
       </div>
 
-      {/* Floating Quick Navigation Dock */}
-      <div className="fixed bottom-4 right-4 z-30 flex items-center gap-1 rounded-2xl border border-emerald-500/35 bg-white/90 p-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.18)] backdrop-blur-xl dark:bg-[#09110C]/95 dark:shadow-[0_10px_35px_rgba(0,0,0,0.65)]">
-        <button
-          type="button"
-          onClick={onBack}
-          title="Back to All Batches"
-          className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold text-zinc-700 transition hover:bg-emerald-500/15 hover:text-emerald-700 dark:text-zinc-200 dark:hover:text-emerald-300"
-        >
-          <Folder className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">Batches</span>
-        </button>
-
-        <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800" />
-
-        {(
-          [
-            { id: 'students', icon: Users, label: 'Students' },
-            { id: 'teams', icon: Shield, label: 'Teams' },
-            { id: 'timer', icon: Timer, label: 'Timer' },
-            { id: 'picker', icon: Dices, label: 'Picker' },
-          ] as const
-        ).map((item) => {
-          const Icon = item.icon;
-          const active = viewTab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => {
-                setViewTab(item.id);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              title={item.label}
-              className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-2 text-xs font-semibold transition ${
-                active
-                  ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-black'
-                  : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800'
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">{item.label}</span>
-            </button>
-          );
-        })}
-
-        {showScrollTop && (
-          <>
-            <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800" />
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              title="Scroll to top"
-              className="rounded-xl p-2 text-emerald-700 transition hover:bg-emerald-500/15 dark:text-emerald-300"
-            >
-              <ArrowUp className="h-3.5 w-3.5" />
-            </button>
-          </>
-        )}
       </div>
 
       {/* Paste Student List Modal */}

@@ -64,8 +64,8 @@ function migrateLegacyFileIfNeeded(): void {
         const settings = (parsed.settings ?? {}) as Record<string, unknown>;
         parsed.settings = {
           ...settings,
-          brandName: 'ABware',
-          brandSubtitle: 'Ashim M N',
+          brandName: 'Trainer Leaderboard',
+          brandSubtitle: 'By ANware',
           logoDataUrl: null,
         };
         fs.mkdirSync(DATA_DIR, { recursive: true });

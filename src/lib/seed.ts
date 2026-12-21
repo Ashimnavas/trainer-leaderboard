@@ -36,8 +36,8 @@ export function createSeedDatabase(defaultPinHash: string): LocalDatabase {
   return {
     settings: {
       id: 'default',
-      brandName: 'ABware',
-      brandSubtitle: 'Ashim M N',
+      brandName: 'Trainer Leaderboard',
+      brandSubtitle: 'By ANware',
       logoDataUrl: null,
       soundEnabled: true,
     },

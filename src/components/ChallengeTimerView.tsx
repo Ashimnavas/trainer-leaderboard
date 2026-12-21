@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+﻿import { useState, type FormEvent } from 'react';
 import { Check, Pause, Play, Plus, RotateCcw, Timer } from 'lucide-react';
 
 interface ChallengeTimerViewProps {
@@ -66,17 +66,17 @@ export function ChallengeTimerView({
 
   return (
     <section
-      className={`rounded-2xl border p-6 shadow-[0_6px_30px_rgba(16,185,129,0.06)] transition sm:p-8 ${
+      className={`rounded-2xl border p-6 shadow-[0_6px_30px_rgba(0,0,0,0.06)] transition sm:p-8 ${
         timerFinished
           ? 'border-red-500/60 bg-red-500/10 dark:bg-red-950/25'
-          : 'border-emerald-600/20 bg-white dark:border-emerald-500/25 dark:bg-[#080D0A]'
+          : 'border-zinc-300/80 bg-white dark:border-zinc-300/80 dark:border-zinc-800 dark:bg-[#0B0C0E]'
       }`}
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         {/* Left: Title + Big Countdown */}
         <div className="flex-1">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-300">
               <Timer className="h-5 w-5" />
             </div>
             <div>
@@ -113,7 +113,7 @@ export function ChallengeTimerView({
                 className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold shadow-sm transition active:scale-95 ${
                   running
                     ? 'border border-amber-500/45 bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 dark:text-amber-300'
-                    : 'bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-black dark:hover:bg-emerald-400'
+                    : 'bg-zinc-900 text-white hover:bg-zinc-800 dark:hover:bg-white dark:bg-zinc-100 dark:text-black dark:hover:bg-white'
                 }`}
               >
                 {running ? (
@@ -132,7 +132,7 @@ export function ChallengeTimerView({
               <button
                 type="button"
                 onClick={() => onAddSeconds(30)}
-                className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-3 font-mono text-xs font-bold text-zinc-700 hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+                className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-3 font-mono text-xs font-bold text-zinc-700 hover:border-zinc-300 dark:border-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>30s</span>
@@ -141,7 +141,7 @@ export function ChallengeTimerView({
               <button
                 type="button"
                 onClick={() => onAddSeconds(60)}
-                className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-3 font-mono text-xs font-bold text-zinc-700 hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+                className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-3 font-mono text-xs font-bold text-zinc-700 hover:border-zinc-300 dark:border-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>1m</span>
@@ -151,7 +151,7 @@ export function ChallengeTimerView({
                 type="button"
                 onClick={onReset}
                 title="Reset timer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-3 text-xs font-semibold text-zinc-700 hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-3 text-xs font-semibold text-zinc-700 hover:border-zinc-300 dark:border-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset</span>
@@ -166,7 +166,7 @@ export function ChallengeTimerView({
                   ? 'bg-red-500'
                   : warning
                     ? 'bg-amber-500'
-                    : 'bg-gradient-to-r from-emerald-500 to-emerald-400'
+                    : 'bg-gradient-to-r from-zinc-700 to-zinc-400 dark:from-zinc-500 dark:to-zinc-100'
               }`}
               style={{ width: `${pct}%` }}
             />
@@ -190,7 +190,7 @@ export function ChallengeTimerView({
                   max={180}
                   value={customMin}
                   onChange={(e) => setCustomMin(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 font-mono text-sm font-bold text-zinc-900 focus:border-emerald-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
+                  className="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 font-mono text-sm font-bold text-zinc-900 focus:border-zinc-600 dark:focus:border-zinc-400 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
                 />
               </div>
               <div>
@@ -203,13 +203,13 @@ export function ChallengeTimerView({
                   max={59}
                   value={customSec}
                   onChange={(e) => setCustomSec(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 font-mono text-sm font-bold text-zinc-900 focus:border-emerald-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
+                  className="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 font-mono text-sm font-bold text-zinc-900 focus:border-zinc-600 dark:focus:border-zinc-400 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
                 />
               </div>
             </div>
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-500 dark:bg-emerald-500 dark:text-black dark:hover:bg-emerald-400"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-zinc-900 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-zinc-800 dark:hover:bg-white dark:bg-zinc-100 dark:text-black dark:hover:bg-white"
             >
               <Check className="h-3.5 w-3.5" />
               <span>Set Custom Timer</span>
@@ -228,8 +228,8 @@ export function ChallengeTimerView({
                   onClick={() => handleSelectPreset(p.seconds)}
                   className={`rounded-lg px-2.5 py-1.5 font-mono text-xs font-semibold transition ${
                     durationSec === p.seconds
-                      ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-black'
-                      : 'border border-zinc-200 bg-white text-zinc-700 hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
+                      ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-black'
+                      : 'border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 dark:border-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
                   }`}
                 >
                   {p.label}
